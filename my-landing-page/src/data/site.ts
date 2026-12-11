@@ -27,7 +27,6 @@ export const contact = {
 export const stats = [
   { value: '9+', label: 'años trabajando en tecnología' },
   { value: '4+', label: 'años asegurando la calidad del software' },
-  { value: '200+', label: 'casos de prueba diseñados y ejecutados' },
   { value: '4', label: 'sitios web publicados para empresas' },
 ];
 
@@ -186,13 +185,6 @@ export const projects = [
     kind: 'Catálogo de productos',
     text: 'Sitio con el portafolio de productos y servicios de la empresa, para mejorar su visibilidad y alcance.',
     tags: ['WordPress', 'Elementor'],
-  },
-  {
-    image: 'rick-morty',
-    title: 'Rick y Morty',
-    kind: 'Proyecto personal',
-    text: 'Aplicación con componentes reutilizables que muestra los personajes de la serie a partir de datos de su API.',
-    tags: ['React', 'Vite'],
   },
 ];
 
