@@ -8,7 +8,7 @@ export const site = {
   role: 'Ingeniero de Sistemas · QA Engineer · Desarrollo web',
   url: 'https://edward-sierra.vercel.app',
   description:
-    'Edward Sierra, Ingeniero de Sistemas con más de 9 años en tecnología. Creo páginas web para negocios y pruebo software para que funcione sin errores. Desde Barranquilla, Colombia, y en remoto.',
+    'Edward Sierra, Ingeniero de Sistemas con más de 9 años en tecnología. Creo páginas web para negocios y certifico software para que sea más confiable. Desde Barranquilla, Colombia, y en remoto.',
   location: 'Barranquilla, Colombia · Trabajo remoto',
 };
 
