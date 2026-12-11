@@ -30,7 +30,7 @@ export const stats = [
   { value: '4', label: 'sitios web publicados para empresas' },
 ];
 
-export const companies = ['Rhiscom', 'Choucair Testing', 'Olímpica', 'Alubaq'];
+export const companies = ['Rhiscom', 'Choucair Testing', 'Olímpica', 'Alubaq', 'Game Tester'];
 
 export type Service = {
   id: string;
