@@ -97,6 +97,17 @@ export const process = [
 
 export const experience = [
   {
+    role: 'QA Tester Freelance',
+    company: 'Videojuego en Steam (beta cerrada)',
+    period: '2026 – Actualidad',
+    summary:
+      'Pruebas manuales en la beta cerrada de un videojuego para PC, antes de su lanzamiento.',
+    highlights: [
+      '2 ciclos de pruebas completados',
+      'Reporte de errores de jugabilidad, rendimiento y estabilidad',
+    ],
+  },
+  {
     role: 'Ingeniero QA',
     company: 'Rhiscom',
     period: 'Jul. 2024 – Actualidad',
