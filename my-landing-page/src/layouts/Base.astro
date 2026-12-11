@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/edward.jpg';
+import { site, contact } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = `${site.name} | Páginas web y pruebas de software (QA)`, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = await getImage({ src: portrait, width: 600, format: 'jpg' });
+const ogUrl = new URL(og.src, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: 'Ingeniero de Sistemas, Analista QA y Desarrollador Web',
+  url: site.url,
+  email: `mailto:${contact.email}`,
+  image: ogUrl,
+  sameAs: [contact.linkedin, contact.github],
+  address: { '@type': 'PostalAddress', addressCountry: 'CO' },
+  knowsAbout: ['Desarrollo web', 'Aseguramiento de calidad de software', 'Automatización de pruebas', 'JMeter', 'Serenity BDD'],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f7f1e6" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

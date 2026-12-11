@@ -1,0 +1,425 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import portrait from '../assets/edward.jpg';
+import {
+  site, contact, stats, companies, services, process, experience, skills, projects, testimonials, faqs,
+} from '../data/site';
+
+const projectImages = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', { eager: true });
+const imgFor = (name: string) => projectImages[`../assets/projects/${name}.png`].default;
+
+const waLink = (text: string) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+const year = new Date().getFullYear();
+---
+
+<Base>
+  <Header />
+
+  <main id="contenido">
+    <!-- ───────────── Inicio ───────────── -->
+    <section id="inicio" class="relative overflow-hidden pt-28 md:pt-36">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 md:grid-cols-[1.15fr_0.85fr] md:px-8 md:pb-24">
+        <div class="rise">
+          <p class="eyebrow mb-5">{site.role}</p>
+          <h1 class="font-display text-[2.6rem] font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Tu web lista para vender.<br />
+            <em class="font-normal text-accent">Tu software, sin errores.</em>
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+            Soy Edward Sierra, Ingeniero de Sistemas con más de 9 años en tecnología. Creo páginas web para negocios
+            y pruebo software con el mismo rigor que aplico para grandes empresas del retail y la banca.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#contacto" class="btn-primary">
+              Hablemos de tu proyecto
+              <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.3 3.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H3a1 1 0 1 1 0-2h11.6l-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg>
+            </a>
+            <a href="#servicios" class="btn-ghost">Ver servicios</a>
+          </div>
+          <p class="mt-6 flex items-center gap-2 text-sm text-muted">
+            <span class="relative flex size-2.5"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60"></span><span class="relative inline-flex size-2.5 rounded-full bg-emerald-600"></span></span>
+            Disponible para nuevos proyectos · {site.location}
+          </p>
+        </div>
+
+        <div class="rise relative mx-auto w-full max-w-sm [animation-delay:120ms] md:max-w-none">
+          <div class="absolute -inset-3 -z-10 rounded-t-full rounded-b-[2rem] border border-ink/15"></div>
+          <div class="overflow-hidden rounded-t-full rounded-b-[2rem] bg-sand">
+            <Image
+              src={portrait}
+              alt="Ilustración de Edward Sierra sonriendo, con camisa tipo polo azul"
+              widths={[360, 540, 720]}
+              sizes="(min-width: 768px) 420px, 90vw"
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[4/5] w-full object-cover object-top"
+            />
+          </div>
+          <div class="absolute -bottom-5 -left-2 rounded-2xl bg-ink px-5 py-4 text-paper shadow-xl sm:-left-8">
+            <p class="font-display text-3xl font-medium leading-none">9+ años</p>
+            <p class="mt-1 text-xs text-paper/70">en desarrollo, infraestructura y QA</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empresas -->
+      <div class="border-y border-line bg-sand/60">
+        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 md:flex-row md:items-center md:gap-10 md:px-8">
+          <p class="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-muted">Experiencia con</p>
+          <ul class="flex flex-wrap gap-x-8 gap-y-2 font-display text-xl text-ink-soft md:text-2xl">
+            {companies.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Cifras ───────────── -->
+    <section aria-label="Mi trayectoria en cifras" class="bg-ink text-paper">
+      <dl class="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-paper/10 md:grid-cols-4">
+        {stats.map((s) => (
+          <div class="bg-ink px-5 py-10 md:px-8">
+            <dt class="sr-only">{s.label}</dt>
+            <dd class="font-display text-5xl font-medium text-sand md:text-6xl">{s.value}</dd>
+            <dd class="mt-2 max-w-[14rem] text-sm text-paper/70">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- ───────────── Servicios ───────────── -->
+    <section id="servicios" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Servicios</p>
+        <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">¿En qué te puedo ayudar?</h2>
+        <p class="mt-4 text-lg text-ink-soft">
+          Desarrollo y calidad en un mismo lugar: construyo lo que necesitas y lo pruebo antes de entregarlo.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 lg:grid-cols-3">
+        {services.map((s) => (
+          <article
+            class:list={[
+              'flex flex-col rounded-[1.75rem] p-7 md:p-8',
+              s.featured ? 'bg-ink text-paper' : 'border border-line bg-white/50',
+            ]}
+          >
+            {s.featured && <p class="mb-4 w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-paper">El más solicitado</p>}
+            <h3 class="font-display text-2xl font-medium leading-tight">{s.title}</h3>
+            <p class:list={['mt-3', s.featured ? 'text-paper/80' : 'text-ink-soft']}>{s.pitch}</p>
+            <p class:list={['mt-4 text-sm', s.featured ? 'text-sand' : 'text-muted']}>
+              <strong class="font-semibold">Ideal para:</strong> {s.forWho}
+            </p>
+            <ul class="mt-6 space-y-3 text-[0.95rem]">
+              {s.includes.map((i) => (
+                <li class="flex gap-3">
+                  <svg class:list={['mt-0.5 size-5 shrink-0', s.featured ? 'text-sand' : 'text-accent']} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4l3.3 3.3 7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" /></svg>
+                  <span>{i}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-auto pt-8">
+              <p class:list={['border-t pt-6 font-display text-xl', s.featured ? 'border-paper/15' : 'border-line']}>{s.price || 'Cotización sin costo'}</p>
+              <a
+                href={waLink(`Hola Edward, me interesa el servicio "${s.title}".`)}
+                target="_blank"
+                rel="noopener"
+                class:list={['mt-4 w-full', s.featured ? 'btn bg-paper text-ink hover:bg-sand' : 'btn-ghost']}
+              >
+                Solicitar información
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ───────────── Sobre mí ───────────── -->
+    <section id="sobre-mi" class="bg-sand">
+      <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
+        <div>
+          <p class="eyebrow">Sobre mí</p>
+          <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">
+            Construyo y pruebo. <span class="text-accent">Por eso funciona.</span>
+          </h2>
+        </div>
+        <div class="space-y-5 text-lg leading-relaxed text-ink-soft">
+          <p>
+            Empecé en 2017 manteniendo la infraestructura de una empresa de alumbrado público. Ahí construí mi primera
+            página web, desde cero, y la publiqué en un servidor Linux. Desde entonces no he parado.
+          </p>
+          <p>
+            Hoy trabajo como <strong class="text-ink">Analista QA</strong>: pruebo los sistemas de cobro de una de las
+            cadenas de supermercados más grandes de Colombia y antes lo hice para la banca en Colombia y Brasil. Mi trabajo
+            es encontrar los errores antes de que lleguen a los clientes.
+          </p>
+          <p>
+            Esa mirada la llevo a cada proyecto. Cuando te entrego una página web o un sistema, ya lo revisé como lo haría
+            un cliente exigente.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href={contact.linkedin} target="_blank" rel="noopener" class="btn-ghost !py-2.5 text-sm">Ver mi LinkedIn</a>
+            <a href={contact.github} target="_blank" rel="noopener" class="btn-ghost !py-2.5 text-sm">Ver mi GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Cómo trabajo ───────────── -->
+    <section id="proceso" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+      <p class="eyebrow">Cómo trabajo</p>
+      <h2 class="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight md:text-5xl">Un proceso simple, sin sorpresas</h2>
+      <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {process.map((p, i) => (
+          <li class="border-t-2 border-ink pt-5">
+            <span class="font-display text-sm text-accent">0{i + 1}</span>
+            <h3 class="mt-2 font-display text-2xl font-medium">{p.title}</h3>
+            <p class="mt-2 text-ink-soft">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- ───────────── Proyectos ───────────── -->
+    <section id="proyectos" class="border-t border-line">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p class="eyebrow">Proyectos</p>
+            <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">Trabajo publicado</h2>
+          </div>
+          <p class="max-w-md text-ink-soft">Sitios reales para empresas reales: corporativos, catálogos e intranets.</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          {projects.map((p, i) => (
+            <article class:list={['group overflow-hidden rounded-[1.75rem] border border-line bg-white/50', i === 0 && 'md:col-span-2 md:grid md:grid-cols-[1.4fr_1fr]']}>
+              <div class="overflow-hidden bg-sand">
+                <Image
+                  src={imgFor(p.image)}
+                  alt={`Captura del proyecto ${p.title}`}
+                  widths={[480, 800, 1200]}
+                  sizes={i === 0 ? '(min-width: 768px) 640px, 92vw' : '(min-width: 768px) 540px, 92vw'}
+                  class="aspect-[16/9] h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div class="p-6 md:p-8">
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{p.kind}</p>
+                <h3 class="mt-2 font-display text-2xl font-medium">{p.title}</h3>
+                <p class="mt-3 text-ink-soft">{p.text}</p>
+                <ul class="mt-5 flex flex-wrap gap-2">
+                  {p.tags.map((t) => <li class="rounded-full bg-sand px-3 py-1 text-xs font-medium text-ink-soft">{t}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Experiencia ───────────── -->
+    <section id="experiencia" class="bg-ink text-paper">
+      <div class="mx-auto grid max-w-6xl gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p class="eyebrow !text-sand">Experiencia</p>
+          <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">Mi trayectoria</h2>
+          <ol class="mt-12 space-y-12 border-l border-paper/20 pl-7">
+            {experience.map((e) => (
+              <li class="relative">
+                <span class="absolute -left-[2.15rem] top-1.5 size-3 rounded-full bg-accent ring-4 ring-ink"></span>
+                <p class="text-sm text-sand">{e.period}</p>
+                <h3 class="mt-1 font-display text-2xl font-medium">{e.role} · <span class="text-paper/70">{e.company}</span></h3>
+                <p class="mt-3 text-paper/80">{e.summary}</p>
+                <ul class="mt-4 space-y-2 text-[0.95rem] text-paper/70">
+                  {e.highlights.map((h) => <li class="flex gap-3"><span class="mt-2.5 h-px w-3 shrink-0 bg-sand"></span>{h}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <aside class="lg:pt-24">
+          <h3 class="font-display text-2xl font-medium">Herramientas que domino</h3>
+          <div class="mt-6 space-y-7">
+            {skills.map((g) => (
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-sand">{g.group}</p>
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  {g.items.map((s) => <li class="rounded-full border border-paper/20 px-3 py-1.5 text-sm">{s}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div class="mt-10 rounded-2xl bg-paper/5 p-6">
+            <p class="font-display text-lg">Idiomas</p>
+            <p class="mt-2 text-sm text-paper/70">Español nativo · Inglés intermedio (B1)</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ───────────── Testimonios (aparece cuando hay datos) ───────────── -->
+    {testimonials.length > 0 && (
+      <section id="testimonios" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <p class="eyebrow">Testimonios</p>
+        <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">Lo que dicen</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((t) => (
+            <figure class="flex flex-col rounded-[1.75rem] border border-line bg-white/50 p-7">
+              <blockquote class="font-display text-xl leading-snug">“{t.quote}”</blockquote>
+              <figcaption class="mt-auto pt-6 text-sm"><strong>{t.name}</strong><br /><span class="text-muted">{t.role}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- ───────────── Preguntas frecuentes ───────────── -->
+    <section id="preguntas" class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1fr_1.5fr]">
+      <div>
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">¿Tienes dudas?</h2>
+        <p class="mt-4 text-ink-soft">Si no encuentras tu respuesta, escríbeme y te respondo personalmente.</p>
+      </div>
+      <div class="divide-y divide-line border-y border-line">
+        {faqs.map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-xl font-medium [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <span class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/20 transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 pr-12 text-ink-soft">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- ───────────── Contacto ───────────── -->
+    <section id="contacto" class="px-3 pb-3 md:px-5 md:pb-5">
+      <div class="mx-auto grid max-w-7xl gap-12 rounded-[2rem] bg-accent px-6 py-16 text-paper md:grid-cols-2 md:px-14 md:py-20">
+        <div>
+          <p class="eyebrow !text-paper/80">Contacto</p>
+          <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-6xl">Cuéntame tu idea.</h2>
+          <p class="mt-5 max-w-md text-lg text-paper/90">
+            La primera conversación es sin costo y sin compromiso. Te digo con honestidad qué necesitas y qué no.
+          </p>
+          <ul class="mt-8 space-y-4 text-lg">
+            <li>
+              <a href={waLink('Hola Edward, vi tu página y quiero más información.')} target="_blank" rel="noopener" class="group inline-flex items-center gap-3">
+                <svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" /></svg>
+                <span class="underline-offset-4 group-hover:underline">{contact.whatsappLabel}</span>
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`} class="group inline-flex items-center gap-3">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                <span class="break-all underline-offset-4 group-hover:underline">{contact.email}</span>
+              </a>
+            </li>
+            <li>
+              <a href={contact.linkedin} target="_blank" rel="noopener" class="group inline-flex items-center gap-3">
+                <svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4V9.5Z" /></svg>
+                <span class="underline-offset-4 group-hover:underline">LinkedIn</span>
+              </a>
+            </li>
+          </ul>
+          {contact.calendly && (
+            <a href={contact.calendly} target="_blank" rel="noopener" class="btn mt-8 bg-ink text-paper hover:bg-paper hover:text-ink">Agendar una llamada</a>
+          )}
+        </div>
+
+        <form id="contact-form" class="rounded-[1.5rem] bg-paper p-6 text-ink shadow-2xl md:p-8" novalidate>
+          <h3 class="font-display text-2xl font-medium">Escríbeme</h3>
+          <p class="mt-1 text-sm text-muted">Al enviar se abrirá WhatsApp con tu mensaje listo.</p>
+          <div class="mt-6 space-y-4">
+            <label class="block">
+              <span class="text-sm font-medium">Tu nombre</span>
+              <input name="nombre" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 outline-none focus:border-ink" />
+            </label>
+            <label class="block">
+              <span class="text-sm font-medium">¿Qué necesitas?</span>
+              <select name="servicio" class="mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 outline-none focus:border-ink">
+                {services.map((s) => <option>{s.title}</option>)}
+                <option>Otra cosa / no estoy seguro</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-sm font-medium">Cuéntame un poco</span>
+              <textarea name="mensaje" rows="4" required class="mt-1.5 w-full resize-y rounded-xl border border-line bg-white px-4 py-3 outline-none focus:border-ink" placeholder="Ej.: Tengo una tienda de ropa y quiero una página para mostrar mis productos."></textarea>
+            </label>
+            <p id="form-error" class="hidden text-sm text-accent-dark" role="alert">Por favor escribe tu nombre y un mensaje corto.</p>
+            <button type="submit" class="btn-primary w-full">Enviar por WhatsApp</button>
+            <p class="text-center text-sm text-muted">
+              ¿Prefieres correo? <a id="mail-link" href={`mailto:${contact.email}`} class="font-medium text-ink underline underline-offset-4">Envíalo por email</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-8">
+    <p>© {year} Edward Sierra · Ingeniero de Sistemas</p>
+    <nav aria-label="Pie de página">
+      <ul class="flex gap-6">
+        <li><a href="#servicios" class="hover:text-ink">Servicios</a></li>
+        <li><a href="#proyectos" class="hover:text-ink">Proyectos</a></li>
+        <li><a href={contact.linkedin} target="_blank" rel="noopener" class="hover:text-ink">LinkedIn</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp (solo celular) -->
+  <a
+    href={waLink('Hola Edward, vi tu página y quiero más información.')}
+    target="_blank"
+    rel="noopener"
+    aria-label="Escribir por WhatsApp"
+    class="fixed bottom-5 right-5 z-30 grid size-14 place-items-center rounded-full bg-[#1f9d55] text-white shadow-lg md:hidden"
+  >
+    <svg class="size-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" /></svg>
+  </a>
+</Base>
+
+<style>
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+
+<script define:vars={{ whatsapp: contact.whatsapp, email: contact.email }}>
+  const form = document.getElementById('contact-form');
+  const error = document.getElementById('form-error');
+  const mail = document.getElementById('mail-link');
+
+  const compose = () => {
+    const data = new FormData(form);
+    const nombre = String(data.get('nombre') || '').trim();
+    const mensaje = String(data.get('mensaje') || '').trim();
+    const servicio = String(data.get('servicio') || '');
+    const text = `Hola Edward, soy ${nombre}.\nMe interesa: ${servicio}.\n\n${mensaje}`;
+    return { nombre, mensaje, servicio, text };
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { nombre, mensaje, text } = compose();
+    if (!nombre || !mensaje) {
+      error.classList.remove('hidden');
+      return;
+    }
+    error.classList.add('hidden');
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+
+  mail.addEventListener('click', () => {
+    const { servicio, text } = compose();
+    mail.href = `mailto:${email}?subject=${encodeURIComponent('Consulta: ' + servicio)}&body=${encodeURIComponent(text)}`;
+  });
+</script>

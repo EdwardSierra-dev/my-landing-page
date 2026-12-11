@@ -1,0 +1,76 @@
+---
+import { contact } from '../data/site';
+
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#preguntas', label: 'Preguntas' },
+];
+const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hola Edward, vi tu página y quiero más información.')}`;
+---
+
+<header id="top-bar" class="fixed inset-x-0 top-0 z-40 transition-colors duration-300">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20 md:px-8">
+    <a href="#inicio" class="font-display text-xl font-semibold tracking-tight">
+      Edward Sierra<span class="text-accent">.</span>
+    </a>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-8 text-sm font-medium text-ink-soft">
+        {links.map((l) => <li><a href={l.href} class="transition hover:text-accent">{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="#contacto" class="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">Hablemos</a>
+      <button
+        id="menu-btn"
+        type="button"
+        class="grid size-11 place-items-center rounded-full border border-ink/20 md:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h10" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-paper px-5 pb-6 pt-2 md:hidden">
+    <ul class="flex flex-col text-lg font-medium">
+      {links.map((l) => <li><a href={l.href} class="block border-b border-line py-4">{l.label}</a></li>)}
+    </ul>
+    <div class="mt-5 grid gap-3">
+      <a href="#contacto" class="btn-primary">Hablemos de tu proyecto</a>
+      <a href={wa} target="_blank" rel="noopener" class="btn-ghost">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const bar = document.getElementById('top-bar')!;
+  const btn = document.getElementById('menu-btn')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  const onScroll = () => {
+    const scrolled = window.scrollY > 24;
+    bar.classList.toggle('bg-paper/90', scrolled);
+    bar.classList.toggle('backdrop-blur', scrolled);
+    bar.classList.toggle('shadow-[0_1px_0_var(--color-line)]', scrolled);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    menu.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    if (open) bar.classList.add('bg-paper');
+    else bar.classList.remove('bg-paper');
+  };
+  btn.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+</script>
