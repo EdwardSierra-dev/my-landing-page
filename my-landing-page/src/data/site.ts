@@ -149,7 +149,7 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: 'Pruebas y automatización', items: ['Serenity BDD', 'Screenplay', 'Karate', 'Selenium', 'JMeter', 'TestLink', 'ISTQB 4.0'] },
+  { group: 'Pruebas y automatización', items: ['Serenity BDD', 'Screenplay', 'Karate', 'Selenium', 'JMeter', 'TestLink', 'Fundamentos ISTQB'] },
   { group: 'Desarrollo web', items: ['HTML y CSS', 'JavaScript', 'React', 'Astro', 'WordPress', 'Elementor'] },
   { group: 'Lenguajes y datos', items: ['Java', 'Python', 'SQL'] },
   { group: 'Herramientas', items: ['Jira', 'Azure DevOps', 'Git y GitHub', 'Linux'] },
