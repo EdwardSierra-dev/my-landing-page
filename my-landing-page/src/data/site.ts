@@ -5,7 +5,7 @@
 
 export const site = {
   name: 'Edward Sierra',
-  role: 'Ingeniero de Sistemas · QA Engineer · Desarrollo web',
+  role: 'Ingeniero de Sistemas · Ingeniero QA · Desarrollo web',
   url: 'https://edward-sierra.vercel.app',
   description:
     'Edward Sierra, Ingeniero de Sistemas con más de 9 años en tecnología. Creo páginas web para negocios y certifico software para que cumpla con las expectativas de los clientes. Desde Barranquilla, Colombia, y en remoto.',
@@ -97,7 +97,7 @@ export const process = [
 
 export const experience = [
   {
-    role: 'QA Engineer',
+    role: 'Ingeniero QA',
     company: 'Rhiscom',
     period: 'Jul. 2024 – Actualidad',
     summary:
