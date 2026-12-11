@@ -98,7 +98,7 @@ export const process = [
 export const experience = [
   {
     role: 'QA Tester Freelance',
-    company: 'Videojuego en Steam (beta cerrada)',
+    company: 'Videojuego (beta cerrada)',
     period: '2026 – Actualidad',
     summary:
       'Pruebas manuales en la beta cerrada de un videojuego para PC, antes de su lanzamiento.',
