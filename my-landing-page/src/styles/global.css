@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --color-paper: #f7f1e6;
+  --color-sand: #efe3cd;
+  --color-sand-deep: #e2cfae;
+  --color-ink: #14213d;
+  --color-ink-soft: #3a4560;
+  --color-muted: #5f6678;
+  --color-line: #ddd0b8;
+  --color-accent: #b44a22;
+  --color-accent-dark: #8f3818;
+  --color-sky: #8ea9bd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@utility eyebrow {
+  @apply font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.95rem] font-semibold transition;
+}
+.btn-primary {
+  @apply btn bg-ink text-paper hover:bg-accent;
+}
+.btn-ghost {
+  @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper;
+}
