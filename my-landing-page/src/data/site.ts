@@ -5,11 +5,11 @@
 
 export const site = {
   name: 'Edward Sierra',
-  role: 'Ingeniero de Sistemas · Desarrollo web y QA',
+  role: 'Ingeniero de Sistemas · QA Engineer · Desarrollo web',
   url: 'https://edward-sierra.vercel.app',
   description:
-    'Edward Sierra, Ingeniero de Sistemas con más de 9 años en tecnología. Creo páginas web para negocios y pruebo software para que funcione sin errores. Colombia y remoto.',
-  location: 'Colombia · Trabajo remoto',
+    'Edward Sierra, Ingeniero de Sistemas con más de 9 años en tecnología. Creo páginas web para negocios y pruebo software para que funcione sin errores. Desde Barranquilla, Colombia, y en remoto.',
+  location: 'Barranquilla, Colombia · Trabajo remoto',
 };
 
 export const contact = {
@@ -98,9 +98,9 @@ export const process = [
 
 export const experience = [
   {
-    role: 'Analista QA',
+    role: 'QA Engineer',
     company: 'Rhiscom',
-    period: '2024 – Actualidad',
+    period: 'Jul. 2024 – Actualidad',
     summary:
       'Aseguro la calidad de los sistemas de punto de venta (POS) de las tiendas Olímpica, una de las principales cadenas de retail en Colombia.',
     highlights: [
@@ -111,9 +111,9 @@ export const experience = [
     ],
   },
   {
-    role: 'Analista de Pruebas',
+    role: 'Analista de Pruebas de Software',
     company: 'Choucair Testing',
-    period: '2022 – 2024',
+    period: 'Sep. 2022 – Abr. 2024',
     summary:
       'Pruebas funcionales y no funcionales para clientes del sector financiero y bancario, en Colombia y Brasil.',
     highlights: [
@@ -124,11 +124,11 @@ export const experience = [
     ],
   },
   {
-    role: 'Asistente de Sistemas',
-    company: 'Alubaq S.A.S',
-    period: '2017 – 2022',
+    role: 'Ingeniero de Sistemas',
+    company: 'Alumbrado Público de Barranquilla (Alubaq)',
+    period: 'Sep. 2017 – Sep. 2022',
     summary:
-      'Infraestructura TI y desarrollo web para la empresa de alumbrado público de la ciudad.',
+      'Infraestructura TI y desarrollo web para la empresa de alumbrado público de Barranquilla.',
     highlights: [
       'Plan de mantenimiento que extendió 40% la vida útil de los equipos',
       'Diseñé y desarrollé el primer portal web de la empresa',
@@ -143,6 +143,19 @@ export const skills = [
   { group: 'Desarrollo web', items: ['HTML y CSS', 'JavaScript', 'React', 'Astro', 'WordPress', 'Elementor'] },
   { group: 'Lenguajes y datos', items: ['Java', 'Python', 'SQL'] },
   { group: 'Herramientas', items: ['Jira', 'Azure DevOps', 'Git y GitHub', 'Linux'] },
+];
+
+export const education = {
+  degree: 'Ingeniería Informática',
+  school: 'Politécnico de la Costa Atlántica',
+  period: '2016 – 2021',
+};
+
+export const certifications = [
+  'Foundations: Data, Data, Everywhere',
+  'Ask Questions to Make Data-Driven Decisions',
+  'Prepare Data for Exploration',
+  'Process Data from Dirty to Clean',
 ];
 
 export const projects = [

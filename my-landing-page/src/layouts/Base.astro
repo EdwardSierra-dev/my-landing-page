@@ -18,12 +18,13 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  jobTitle: 'Ingeniero de Sistemas, Analista QA y Desarrollador Web',
+  jobTitle: 'Ingeniero de Sistemas, QA Engineer y Desarrollador Web',
   url: site.url,
   email: `mailto:${contact.email}`,
   image: ogUrl,
   sameAs: [contact.linkedin, contact.github],
-  address: { '@type': 'PostalAddress', addressCountry: 'CO' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Barranquilla', addressCountry: 'CO' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Politécnico de la Costa Atlántica' },
   knowsAbout: ['Desarrollo web', 'Aseguramiento de calidad de software', 'Automatización de pruebas', 'JMeter', 'Serenity BDD'],
 };
 ---
